@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" role="img" aria-label="RBCount no celular: a câmera lê o código de barras na faixa, o produto aparece, o conferente digita a quantidade e grava a contagem. Dados fictícios.">
+<style>
+text{font-family:"Hanken Grotesk","Segoe UI",Roboto,Arial,sans-serif}
+.b{font-weight:700}.s{font-weight:600}
+/* Ciclo de 10 s: câmera (0–31%), leitura aceita (22–31%), tela do produto (31–100%). */
+.cam{animation:cam 10s infinite}
+.prod{animation:prod 10s infinite}
+.code{animation:drift 10s infinite}
+.laser{animation:laser 10s infinite}
+.ok{animation:ok 10s infinite}
+.band{animation:band 10s infinite}
+.qty1{animation:qty1 10s infinite}.qty2{animation:qty2 10s infinite}
+.tot0{animation:tot0 10s infinite}.tot1{animation:tot1 10s infinite}
+.btn{animation:btn 10s infinite;transform-origin:195px 790px;transform-box:view-box}
+.saved{animation:saved 10s infinite}
+.cursor{animation:cursor 10s infinite}
+@keyframes cam{0%,30%{opacity:1}32%,100%{opacity:0}}
+@keyframes prod{0%,30%{opacity:0}33%,100%{opacity:1}}
+@keyframes drift{0%{transform:translate(0,120px)}14%{transform:translate(0,8px)}20%,100%{transform:translate(0,0)}}
+@keyframes laser{0%{transform:translateY(-34px)}6%{transform:translateY(34px)}12%{transform:translateY(-34px)}18%{transform:translateY(34px)}22%,100%{transform:translateY(0);opacity:0}}
+@keyframes ok{0%,21%{opacity:0}23%,31%{opacity:1}33%,100%{opacity:0}}
+@keyframes band{0%,21%{stroke:#6CC0FA}23%,31%{stroke:#83DDAE}33%,100%{stroke:#6CC0FA}}
+@keyframes cursor{0%,44%{opacity:1}45%,47%{opacity:0}48%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes qty1{0%,51%{opacity:0}52%,100%{opacity:1}}
+@keyframes qty2{0%,51%{opacity:1}52%,100%{opacity:0}}
+@keyframes tot0{0%,52%{opacity:1}53%,100%{opacity:0}}
+@keyframes tot1{0%,52%{opacity:0}53%,100%{opacity:1}}
+@keyframes btn{0%,63%{transform:scale(1)}65%{transform:scale(.96)}67%,100%{transform:scale(1)}}
+@keyframes saved{0%,67%{opacity:0;transform:translateY(-10px)}70%,96%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cam,.prod,.code,.laser,.ok,.band,.qty1,.qty2,.tot0,.tot1,.btn,.saved,.cursor{animation:none}.cam{opacity:0}.ok,.qty2,.tot0,.cursor{opacity:0}.saved{opacity:1}}
+</style>
+<rect width="390" height="844" fill="#F4F7FA"/>
+
+<!-- ===== Câmera ===== -->
+<g class="cam">
+  <rect width="390" height="844" fill="#05090D"/>
+  <circle cx="38" cy="44" r="22" fill="#ffffff1f"/><path d="m32 38 12 12M44 38 32 50" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="72" y="40" class="b" font-size="18" fill="#fff">Ler código de barras</text>
+  <text x="72" y="60" font-size="13" fill="#AEBAC5">Inventário 1234, 1ª contagem</text>
+  <clipPath id="vis"><rect x="16" y="86" width="358" height="600" rx="26"/></clipPath>
+  <g clip-path="url(#vis)">
+    <rect x="16" y="86" width="358" height="600" fill="#2A3440"/>
+    <!-- embalagem com várias etiquetas: só a do centro entra na faixa -->
+    <g class="code">
+      <rect x="44" y="196" width="302" height="430" rx="14" fill="#E9E2D3"/>
+      <g fill="#111"><rect x="88" y="224" width="214" height="40" fill="#fff" rx="4"/><text x="195" y="250" text-anchor="middle" font-size="12" fill="#888">outro código (fora da faixa)</text></g>
+      <rect x="78" y="350" width="234" height="86" fill="#fff" rx="6"/>
+      <g fill="#111"><rect x="92" y="360" width="3" height="56"/><rect x="98" y="360" width="2" height="56"/><rect x="103" y="360" width="4" height="56"/><rect x="110" y="360" width="2" height="56"/><rect x="115" y="360" width="3" height="56"/><rect x="121" y="360" width="5" height="56"/><rect x="129" y="360" width="2" height="56"/><rect x="134" y="360" width="3" height="56"/><rect x="140" y="360" width="2" height="56"/><rect x="145" y="360" width="4" height="56"/><rect x="152" y="360" width="2" height="56"/><rect x="157" y="360" width="3" height="56"/><rect x="163" y="360" width="2" height="56"/><rect x="168" y="360" width="5" height="56"/><rect x="176" y="360" width="2" height="56"/><rect x="181" y="360" width="3" height="56"/><rect x="187" y="360" width="2" height="56"/><rect x="192" y="360" width="4" height="56"/><rect x="199" y="360" width="2" height="56"/><rect x="204" y="360" width="3" height="56"/><rect x="210" y="360" width="5" height="56"/><rect x="218" y="360" width="2" height="56"/><rect x="223" y="360" width="3" height="56"/><rect x="229" y="360" width="2" height="56"/><rect x="234" y="360" width="4" height="56"/><rect x="241" y="360" width="2" height="56"/><rect x="246" y="360" width="3" height="56"/><rect x="252" y="360" width="5" height="56"/><rect x="260" y="360" width="2" height="56"/><rect x="265" y="360" width="3" height="56"/><rect x="271" y="360" width="2" height="56"/><rect x="276" y="360" width="4" height="56"/><rect x="283" y="360" width="2" height="56"/><rect x="288" y="360" width="3" height="56"/><rect x="294" y="360" width="4" height="56"/></g>
+      <text x="195" y="430" text-anchor="middle" font-size="12" fill="#111" letter-spacing="2">7 891234 567895</text>
+      <rect x="88" y="530" width="214" height="40" fill="#fff" rx="4"/><text x="195" y="556" text-anchor="middle" font-size="12" fill="#888">outro código (fora da faixa)</text>
+    </g>
+    <!-- fora da faixa escurecido -->
+    <rect x="16" y="86" width="358" height="244" fill="#05090D" opacity=".72"/>
+    <rect x="16" y="456" width="358" height="230" fill="#05090D" opacity=".72"/>
+    <rect class="band" x="46" y="330" width="298" height="126" rx="14" fill="none" stroke="#6CC0FA" stroke-width="3"/>
+    <g class="laser"><rect x="58" y="392" width="274" height="2" fill="#FF5A4E"/></g>
+    <g class="ok"><rect x="46" y="330" width="298" height="126" rx="14" fill="#17693B" opacity=".45"/><rect x="77" y="377" width="236" height="32" rx="10" fill="#17693B"/><text x="195" y="399" text-anchor="middle" class="b" font-size="15" fill="#fff">7891234567895 · EAN-13</text></g>
+    <text x="195" y="660" text-anchor="middle" class="s" font-size="14" fill="#fff">Centralize só UM código na faixa</text>
+  </g>
+  <rect x="16" y="706" width="171" height="56" rx="18" fill="none" stroke="#ffffff40" stroke-width="2"/><text x="101" y="740" text-anchor="middle" class="b" font-size="15" fill="#fff">Lanterna</text>
+  <rect x="203" y="706" width="171" height="56" rx="18" fill="#fff"/><text x="288" y="740" text-anchor="middle" class="b" font-size="15" fill="#0B2740">Digitar o código</text>
+</g>
+
+<!-- ===== Produto e quantidade ===== -->
+<g class="prod">
+  <rect width="390" height="92" fill="#0B2740"/><rect y="92" width="390" height="4" fill="#0A7CCB"/>
+  <circle cx="38" cy="46" r="22" fill="#ffffff1a"/><path d="m42 36-10 10 10 10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="40" class="b" font-size="18" fill="#fff">Inventário 1234</text>
+  <text x="72" y="62" font-size="13" fill="#B9C7D6">Filial 1, 1ª contagem · tudo enviado</text>
+  <g class="saved"><rect x="16" y="112" width="358" height="58" rx="16" fill="#E5F5EB" stroke="#17693B" stroke-width="1.5"/><circle cx="44" cy="141" r="14" fill="#17693B"/><path d="m37 141 5 5 9-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="137" class="b" font-size="15" fill="#17693B">+2 FD gravado</text><text x="68" y="156" font-size="13" fill="#0B2740">Seu total: 6 FD = 36 unid.</text></g>
+  <rect x="16" y="186" width="358" height="476" rx="22" fill="#fff" stroke="#E6EAEE"/>
+  <rect x="34" y="204" width="44" height="44" rx="14" fill="#EAF4FC"/><path d="M56 212 46 217.500v11l10 5.500 10-5.500v-11z M46 217.500l10 5.500 10-5.500M56 223v11" stroke="#0A7CCB" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <text x="90" y="222" class="b" font-size="17" fill="#0B2740">Arroz tipo 1 · 5 kg</text>
+  <text x="90" y="242" font-size="13" fill="#5B6672">Código 1001</text>
+  <rect x="34" y="262" width="322" height="34" rx="12" fill="#EAF4FC"/><text x="48" y="284" class="s" font-size="13" fill="#0B2740">Lido pela câmera: 7891234567895 (EAN-13)</text>
+  <text x="38" y="324" class="s" font-size="13" fill="#0B2740">Embalagem</text>
+  <rect x="34" y="332" width="322" height="50" rx="14" fill="#fff" stroke="#C9D1D9" stroke-width="1.5"/><text x="50" y="362" class="s" font-size="14" fill="#0B2740">FD com 6 unidades, Fardo</text><path d="m332 352 6 6 6-6" stroke="#0A6CB0" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="38" y="410" class="s" font-size="13" fill="#0B2740">Quantidade (FD)</text>
+  <rect x="34" y="418" width="322" height="78" rx="16" fill="#fff" stroke="#0B2740" stroke-width="2"/>
+  <rect class="cursor" x="193" y="436" width="3" height="42" fill="#0B2740"/>
+  <text class="qty1" x="195" y="472" text-anchor="middle" font-size="38" font-weight="700" fill="#0B2740">2</text>
+  <text class="qty2" x="195" y="470" text-anchor="middle" font-size="16" fill="#9AA6B2">0</text>
+  <line x1="34" y1="520" x2="356" y2="520" stroke="#E6EAEE"/>
+  <text x="38" y="550" font-size="13" fill="#5B6672">Total em unidades</text>
+  <text class="tot0" x="352" y="552" text-anchor="end" font-size="22" font-weight="700" fill="#0B2740">0</text>
+  <text class="tot1" x="352" y="552" text-anchor="end" font-size="22" font-weight="700" fill="#0B2740">12</text>
+  <text x="38" y="600" font-size="13" fill="#5B6672">Contado por você neste inventário antes: 4 FD</text>
+  <g class="btn"><rect x="16" y="762" width="358" height="56" rx="18" fill="#0B2740"/><text x="195" y="796" text-anchor="middle" class="b" font-size="16" fill="#fff">Gravar contagem</text></g>
+  <text x="195" y="700" text-anchor="middle" font-size="12" fill="#5B6672">Dados fictícios</text>
+</g>
+</svg>
