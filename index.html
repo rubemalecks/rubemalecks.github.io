@@ -212,8 +212,9 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
 /* Meu Assistente: telas que se alternam */
 .alternar { display: grid; justify-items: center; gap: 12px; }
 .alternar .quadros { display: grid; width: 100%; max-width: 240px; }
-.alternar .quadros img { grid-area: 1 / 1; width: 100%; height: auto; border-radius: 26px; border: 6px solid var(--marinho); box-shadow: 0 18px 40px rgba(11,39,64,.22); transition: opacity 300ms var(--ease-out); }
-.alternar .quadros img[hidden] { display: block; opacity: 0; visibility: hidden; }
+.alternar .quadros > * { grid-area: 1 / 1; width: 100%; height: auto; border-radius: 26px; border: 6px solid var(--marinho); box-shadow: 0 18px 40px rgba(11,39,64,.22); transition: opacity 300ms var(--ease-out); }
+.alternar .quadros > [hidden] { display: block; opacity: 0; visibility: hidden; }
+.alternar .tela-viva { border-radius: 18px; box-sizing: content-box; aspect-ratio: 585 / 1300; overflow: hidden; background: #0A7CCB; font-family: Roboto, system-ui, sans-serif; }
 /* Etapas do Meu Assistente na coluna do texto: cada uma mostra a tela dela no celular */
 .etapas-app { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 8px; }
 .produto .etapas-app li { padding: 0; }
@@ -226,7 +227,7 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
 .etapas-app button[aria-pressed="true"] { border-color: var(--azul); background: var(--papel); }
 .etapas-app button[aria-pressed="true"] .num { background: var(--azul); color: var(--branco); }
 .alternar .legenda { text-align: center; max-width: 340px; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .alternar .quadros img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .alternar .quadros > * { transition: none; } }
 </style>
 </head>
 <body>
@@ -320,19 +321,104 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
         <ol class="etapas-app" aria-label="Telas do Meu Assistente: toque numa etapa para ver a tela dela">
           <li><button type="button" aria-pressed="true"><span class="num">1</span><strong>Abre</strong><span>Já na empresa da pessoa.</span></button></li>
           <li><button type="button" aria-pressed="false"><span class="num">2</span><strong>Pergunta</strong><span>Do jeito que se fala; ele mostra cada etapa enquanto busca.</span></button></li>
-          <li><button type="button" aria-pressed="false"><span class="num">3</span><strong>Resposta</strong><span>O painel do mês na tela: vendido, meta, pedidos e a variação.</span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="num">3</span><strong>Resposta</strong><span>A análise do cliente: o que caiu, o que parou e o que fazer.</span></button></li>
           <li><button type="button" aria-pressed="false"><span class="num">4</span><strong>WhatsApp</strong><span>Compartilhar manda o PDF direto no grupo da equipe.</span></button></li>
         </ol>
       </div>
       <div class="produto-imagem">
         <figure class="alternar" data-alternar>
           <div class="quadros">
-            <img src="assets/assistente-abertura.webp" alt="Meu Assistente abrindo no celular, com o robô ao lado de um notebook com gráfico" width="585" height="1300" loading="lazy">
-            <img src="assets/assistente-pergunta.webp" alt="Pergunta me manda o painel de vendas e o Meu Assistente lendo a pergunta, etapa 1 de 4" width="585" height="1300" loading="lazy" hidden>
-            <img src="assets/assistente-painel.webp" alt="Painel de vendas do mês no celular: valor vendido, meta do mês com 94,4% realizado, pedidos, ticket médio, clientes e produtos" width="585" height="1300" loading="lazy" hidden>
-            <img src="assets/assistente-whatsapp.webp" alt="O PDF do painel de vendas enviado num grupo de WhatsApp da equipe de vendas" width="585" height="1300" loading="lazy" hidden>
+            <svg class="tela-viva" data-tela="abertura" viewBox="0 0 585 1300" width="585" height="1300" role="img" aria-label="Meu Assistente abrindo no celular: o robô olha o notebook com o gráfico crescendo e as folhas de relatório subindo, enquanto a frase troca entre Abrindo Distribuidora Modelo, Conferindo a licença, Conferindo o seu acesso e Preparando as sugestões para você">
+                <defs>
+                  <g id="ma-cabeca"><line x1="0" y1="-34" x2="0" y2="-22" stroke="#fff" stroke-width="4"/><circle data-luz cx="0" cy="-37" r="7" fill="#fff"/><polygon points="-22,-22 22,-22 37,-7 37,21 22,36 -22,36 -37,21 -37,-7" fill="#fff"/></g>
+                  <clipPath id="ma-trilho"><rect x="162.5" y="866" width="260" height="6" rx="3"/></clipPath>
+                </defs>
+                <rect width="585" height="1300" fill="#0A7CCB"/>
+                <g class="barra-status" fill="#fff"><text x="10" y="25" font-size="20" font-weight="500">9:32</text><rect x="437" y="19" width="4" height="6" rx="1"/><rect x="444" y="15" width="4" height="10" rx="1"/><rect x="451" y="11" width="4" height="14" rx="1"/><rect x="458" y="7" width="4" height="18" rx="1"/><path d="M469 13a19 19 0 0 1 26 0l-13 13z"/><rect x="502" y="9" width="33" height="16" rx="4" fill="#2BD47D"/><rect x="536" y="14" width="3" height="6" rx="1" fill="#2BD47D"/></g>
+                <g transform="translate(60.5 424.5) scale(1.785)">
+                  <ellipse cx="70" cy="140" rx="38" ry="5" fill="#06416B" opacity=".3"/>
+                  <g data-flutuar>
+                    <g transform="translate(66 58)"><use href="#ma-cabeca"/><rect data-olho x="-9" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/><rect data-olho x="8" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/></g>
+                    <rect x="46" y="98" width="40" height="30" rx="10" fill="#fff"/>
+                  </g>
+                  <g data-folha="182"><rect x="182" y="22" width="22" height="28" rx="3" fill="#fff" stroke="#0B2740" stroke-width="1.5"/></g>
+                  <g data-folha="200"><rect x="200" y="22" width="22" height="28" rx="3" fill="#fff" stroke="#0B2740" stroke-width="1.5" opacity=".5"/></g>
+                  <rect x="140" y="44" width="104" height="70" rx="6" fill="#0B2740" stroke="#fff" stroke-width="3"/>
+                  <rect data-barra x="150" y="78" width="8" height="26" fill="#3FA9F5"/><rect data-barra x="162" y="86" width="8" height="18" fill="#6CC0FA"/><rect data-barra x="174" y="80" width="8" height="24" fill="#3FA9F5"/><rect data-barra x="186" y="56" width="8" height="48" fill="#2FBF7F"/>
+                  <rect data-linha x="202" y="58" width="32" height="4" rx="2" fill="#B9D8F0"/><rect data-linha x="202" y="70" width="26" height="4" rx="2" fill="#B9D8F0"/><rect data-linha x="202" y="82" width="18" height="4" rx="2" fill="#B9D8F0"/>
+                  <rect data-cursor x="202" y="94" width="2" height="9" fill="#fff"/>
+                  <path d="M128 116H256L248 126H136Z" fill="#fff"/>
+                </g>
+                <text x="292.5" y="774" text-anchor="middle" font-size="55" font-weight="800" fill="#fff">Meu Assistente</text>
+                <text data-frase x="292.5" y="834" text-anchor="middle" font-size="24.5" font-weight="600" fill="#fff">Abrindo Distribuidora Modelo</text>
+                <rect x="162.5" y="866" width="260" height="6" rx="3" fill="#fff" opacity=".25"/>
+                <rect data-corre x="320" y="866" width="104" height="6" rx="3" fill="#fff" clip-path="url(#ma-trilho)"/>
+                <rect x="215" y="1280" width="155" height="6" rx="3" fill="#fff"/>
+              </svg>
+              <svg class="tela-viva" data-tela="espera" viewBox="0 0 585 1300" width="585" height="1300" role="img" aria-label="Pergunta analisa o cliente Mercadinho Bom Preço e o Meu Assistente buscando a resposta: o balão mostra Lendo a sua pergunta, Buscando os dados, Calculando e Montando a resposta, etapa 1 a 4" hidden>
+                <rect width="585" height="1300" fill="#F5F8FB"/>
+                <rect width="585" height="125" fill="#0A7CCB"/>
+                <g class="barra-status" fill="#fff"><text x="10" y="25" font-size="20" font-weight="500">9:35</text><rect x="437" y="19" width="4" height="6" rx="1"/><rect x="444" y="15" width="4" height="10" rx="1"/><rect x="451" y="11" width="4" height="14" rx="1"/><rect x="458" y="7" width="4" height="18" rx="1"/><path d="M469 13a19 19 0 0 1 26 0l-13 13z"/><rect x="502" y="9" width="33" height="16" rx="4" fill="#2BD47D"/><rect x="536" y="14" width="3" height="6" rx="1" fill="#2BD47D"/></g>
+                <g transform="translate(18 51) scale(.58)"><g data-flutuar><g transform="translate(50 58) scale(1.05)"><use href="#ma-cabeca"/><rect data-olho x="-13" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/><rect data-olho x="4" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/></g></g></g>
+                <circle cx="66.6" cy="99.6" r="9.4" fill="#0A7CCB"/><circle cx="66.6" cy="99.6" r="5.8" fill="#2BD47D"/>
+                <text x="89" y="72" font-size="28" font-weight="700" fill="#fff">Meu Assistente</text>
+                <text x="89" y="103" font-size="18" fill="#fff" opacity=".85">Distribuidora Modelo</text>
+                <path d="M457 80h22M468 69v22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="545" cy="80" r="29" fill="#fff"/><text x="545" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#0A7CCB">AS</text>
+                <g data-pergunta><path data-balao-usuario d="M254 157H541A26 26 0 0 1 567 183V212A6 6 0 0 1 561 218H254A26 26 0 0 1 228 192V183A26 26 0 0 1 254 157Z" fill="#0A7CCB"/><text data-texto-usuario x="547" y="195" text-anchor="end" font-size="21" fill="#fff">analisa o cliente Mercadinho Bom Preço</text></g>
+                <g data-carregando>
+                  <g transform="translate(18 275) scale(.62)"><rect width="100" height="100" rx="26" fill="#0A7CCB"/><g data-flutuar><g transform="translate(50 56) scale(.92)"><use href="#ma-cabeca"/><rect data-olho x="-13" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/><rect data-olho x="4" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/></g></g></g>
+                  <path data-balao d="M118 233H370A26 26 0 0 1 396 259V312A26 26 0 0 1 370 338H98A6 6 0 0 1 92 332V259A26 26 0 0 1 118 233Z" fill="#fff"/>
+                  <text data-etapa-frase x="112" y="272" font-size="21.5" font-weight="600" fill="#0B2740">Lendo a sua pergunta</text>
+                  <circle data-ponto cx="347" cy="265" r="4.5" fill="#0A7CCB"/><circle data-ponto cx="360" cy="265" r="4.5" fill="#0A7CCB" opacity=".25"/><circle data-ponto cx="373" cy="265" r="4.5" fill="#0A7CCB" opacity=".25"/>
+                  <rect data-passo x="112" y="304" width="26" height="6" rx="3" fill="#0A7CCB"/><rect data-passo x="144" y="304" width="26" height="6" rx="3" fill="#DCE5EE"/><rect data-passo x="176" y="304" width="26" height="6" rx="3" fill="#DCE5EE"/><rect data-passo x="208" y="304" width="26" height="6" rx="3" fill="#DCE5EE"/>
+                  <text data-etapa-num x="246" y="313" font-size="17.5" fill="#73879A">etapa 1 de 4</text>
+                </g>
+                <rect x="18" y="1073" width="549" height="67" rx="33.5" fill="#fff" stroke="#C9D6E2" stroke-width="1.5"/>
+                <text data-entrada x="42" y="1114" font-size="20" fill="#73879A">Pergunte mais sobre isso</text>
+                <rect data-cursor x="40" y="1094" width="2" height="26" fill="#0B2740"/>
+                <circle cx="533" cy="1107" r="26" fill="#0A7CCB"/><rect x="528" y="1094" width="10" height="17" rx="5" fill="#fff"/><path d="M523 1106a10 10 0 0 0 20 0M533 1116v5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <rect y="1152" width="585" height="148" fill="#fff"/>
+                <rect x="52" y="1169" width="92" height="46" rx="23" fill="#DCEEFB"/>
+                <path d="M88 1182h19a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H94l-6 5v-20a2 2 0 0 1 2-2z" stroke="#0B2740" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+                <path d="M284 1180h11l6 6v18h-17zM288 1192h9M288 1197h9" stroke="#44586B" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                <path d="M478 1200h18l-2-3v-6a7 7 0 0 0-14 0v6zM484 1203a3 3 0 0 0 6 0" stroke="#44586B" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                <text x="97" y="1238" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0B2740">Conversa</text>
+                <text x="292" y="1238" text-anchor="middle" font-size="17.5" font-weight="500" fill="#44586B">Relatórios</text>
+                <text x="487" y="1238" text-anchor="middle" font-size="17.5" font-weight="500" fill="#44586B">Avisos</text>
+                <rect x="215" y="1280" width="155" height="6" rx="3" fill="#3C3C3C"/>
+              </svg>
+              <svg class="tela-viva" data-tela="resposta" data-rolagem-max="856" data-conclusoes="696" viewBox="0 0 585 1300" width="585" height="1300" role="img" aria-label="Análise do cliente Mercadinho Bom Preço no celular: nota 4,1 na carteira (Atenção), classe A, R$ 86,4 mil em 6 meses e 41 pedidos; as conclusões mostram que está comprando 32% menos nos últimos 90 dias, está há 19 dias sem comprar, parou de comprar 3 produtos, tem oportunidade de mix em Limpeza e Higiene e R$ 3.240,00 vencidos; a tela desce até a tabela da nota e os botões PDF, Excel e Compartilhar" hidden>
+                <defs><clipPath id="ma-k0"><rect x="38" y="414" width="250" height="123" rx="14"/></clipPath><clipPath id="ma-k1"><rect x="297" y="414" width="250" height="123" rx="14"/></clipPath><clipPath id="ma-k2"><rect x="38" y="546" width="250" height="123" rx="14"/></clipPath><clipPath id="ma-k3"><rect x="297" y="546" width="250" height="123" rx="14"/></clipPath><clipPath id="ma-area"><rect x="0" y="125" width="585" height="948"/></clipPath></defs>
+                <rect width="585" height="1300" fill="#F5F8FB"/>
+                <rect width="585" height="125" fill="#0A7CCB"/>
+                <g class="barra-status" fill="#fff"><text x="10" y="25" font-size="20" font-weight="500">9:35</text><rect x="437" y="19" width="4" height="6" rx="1"/><rect x="444" y="15" width="4" height="10" rx="1"/><rect x="451" y="11" width="4" height="14" rx="1"/><rect x="458" y="7" width="4" height="18" rx="1"/><path d="M469 13a19 19 0 0 1 26 0l-13 13z"/><rect x="502" y="9" width="33" height="16" rx="4" fill="#2BD47D"/><rect x="536" y="14" width="3" height="6" rx="1" fill="#2BD47D"/></g>
+                <g transform="translate(18 51) scale(.58)"><g data-flutuar><g transform="translate(50 58) scale(1.05)"><use href="#ma-cabeca"/><rect data-olho x="-13" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/><rect data-olho x="4" y="-4" width="10" height="17" rx="5" fill="#0A7CCB"/></g></g></g>
+                <circle cx="66.6" cy="99.6" r="9.4" fill="#0A7CCB"/><circle cx="66.6" cy="99.6" r="5.8" fill="#2BD47D"/>
+                <text x="89" y="72" font-size="28" font-weight="700" fill="#fff">Meu Assistente</text>
+                <text x="89" y="103" font-size="18" fill="#fff" opacity=".85">Distribuidora Modelo</text>
+                <path d="M457 80h22M468 69v22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="545" cy="80" r="29" fill="#fff"/><text x="545" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#0A7CCB">AS</text>
+                <g clip-path="url(#ma-area)"><g data-rolar><g data-pergunta><path data-balao-usuario d="M254 145H541A26 26 0 0 1 567 171V200A6 6 0 0 1 561 206H254A26 26 0 0 1 228 180V171A26 26 0 0 1 254 145Z" fill="#0A7CCB"/><text data-texto-usuario x="547" y="183" text-anchor="end" font-size="21" fill="#fff">analisa o cliente Mercadinho Bom Preço</text></g><g data-cartao><rect x="18" y="224" width="549" height="1668" rx="23" fill="#fff"/><text x="38" y="262" font-size="21" font-weight="700" fill="#0B2740">Análise do cliente</text><text x="38" y="292" font-size="21" font-weight="700" fill="#0B2740">MERCADINHO BOM PREÇO (1234)</text><text x="38" y="322" font-size="21" font-weight="400" fill="#0B2740">Compras de 01/06/2026 a 20/11/2026</text><text x="38" y="352" font-size="21" font-weight="400" fill="#0B2740">(6 meses; nov/26 até hoje)</text><text x="38" y="382" font-size="21" font-weight="400" fill="#0B2740">PB</text><g clip-path="url(#ma-k0)"><rect x="38" y="414" width="250" height="123" fill="#FBEBDD"/><rect x="38" y="414" width="250" height="4" fill="#B5541C"/></g><text x="52" y="444" font-size="16" font-weight="600" fill="#44586B">Nota na carteira</text><text data-conta="4.1" data-casas="1" data-formato="{} · Atenção" x="52" y="474" font-size="25" font-weight="800" fill="#B5541C">4,1 · Atenção</text><text x="52" y="500" font-size="16" fill="#44586B">38º de 112 clientes</text><text x="52" y="521" font-size="16" fill="#44586B">da carteira</text><g clip-path="url(#ma-k1)"><rect x="297" y="414" width="250" height="123" fill="#F0F6FB"/><rect x="297" y="414" width="250" height="4" fill="#0A7CCB"/></g><text x="311" y="444" font-size="16" font-weight="600" fill="#44586B">Classe ABC</text><text x="311" y="474" font-size="25" font-weight="800" fill="#0B2740">Classe A</text><text x="311" y="500" font-size="16" fill="#44586B">1,9% das vendas da</text><text x="311" y="521" font-size="16" fill="#44586B">carteira · 14º em valor</text><g clip-path="url(#ma-k2)"><rect x="38" y="546" width="250" height="123" fill="#F0F6FB"/><rect x="38" y="546" width="250" height="4" fill="#0A7CCB"/></g><text x="52" y="576" font-size="16" font-weight="600" fill="#44586B">Total 6 meses</text><text data-conta="86.4" data-casas="1" data-formato="R$ {} mil" x="52" y="606" font-size="25" font-weight="800" fill="#0B2740">R$ 86,4 mil</text><text x="52" y="632" font-size="16" fill="#44586B">média R$ 14,4 mil/mês</text><g clip-path="url(#ma-k3)"><rect x="297" y="546" width="250" height="123" fill="#F0F6FB"/><rect x="297" y="546" width="250" height="4" fill="#0A7CCB"/></g><text x="311" y="576" font-size="16" font-weight="600" fill="#44586B">Pedidos</text><text data-conta="41" data-casas="0" data-formato="{}" x="311" y="606" font-size="25" font-weight="800" fill="#0B2740">41</text><text x="311" y="632" font-size="16" fill="#44586B">ticket médio R$ 2,1 mil</text><text x="38" y="716" font-size="21" font-weight="700" fill="#0B2740">Conclusões</text><g data-conclusao><rect x="38" y="724" width="509" height="70" rx="12" fill="#FCEDEC"/><text x="53" y="748" font-size="19.5" fill="#0B2740">•</text><text x="69" y="748" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Comprando</tspan><tspan font-weight="700"> menos:</tspan><tspan font-weight="400"> 32%</tspan><tspan font-weight="400"> a</tspan><tspan font-weight="400"> menos</tspan><tspan font-weight="400"> nos</tspan><tspan font-weight="400"> últimos</tspan></text><text x="69" y="775" font-size="19.5" fill="#0B2740"><tspan font-weight="400">90</tspan><tspan font-weight="400"> dias</tspan><tspan font-weight="400"> que</tspan><tspan font-weight="400"> nos</tspan><tspan font-weight="400"> 90</tspan><tspan font-weight="400"> anteriores.</tspan></text></g><g data-conclusao><rect x="38" y="800" width="509" height="97" rx="12" fill="#FCEDEC"/><text x="53" y="824" font-size="19.5" fill="#0B2740">•</text><text x="69" y="824" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Atrasado</tspan><tspan font-weight="700"> para</tspan><tspan font-weight="700"> comprar:</tspan><tspan font-weight="400"> costuma</tspan><tspan font-weight="400"> comprar</tspan><tspan font-weight="400"> a</tspan></text><text x="69" y="851" font-size="19.5" fill="#0B2740"><tspan font-weight="400">cada</tspan><tspan font-weight="400"> 4</tspan><tspan font-weight="400"> dias</tspan><tspan font-weight="400"> e</tspan><tspan font-weight="400"> está</tspan><tspan font-weight="400"> há</tspan><tspan font-weight="400"> 19</tspan><tspan font-weight="400"> dias</tspan><tspan font-weight="400"> sem</tspan></text><text x="69" y="878" font-size="19.5" fill="#0B2740"><tspan font-weight="400">comprar.</tspan></text></g><g data-conclusao><rect x="38" y="903" width="509" height="97" rx="12" fill="#FCEDEC"/><text x="53" y="927" font-size="19.5" fill="#0B2740">•</text><text x="69" y="927" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Recuperar:</tspan><tspan font-weight="400"> parou</tspan><tspan font-weight="400"> de</tspan><tspan font-weight="400"> comprar</tspan><tspan font-weight="400"> 3</tspan><tspan font-weight="400"> produtos</tspan></text><text x="69" y="954" font-size="19.5" fill="#0B2740"><tspan font-weight="400">(antes</tspan><tspan font-weight="400"> R$</tspan><tspan font-weight="400"> 6,8</tspan><tspan font-weight="400"> mil),</tspan><tspan font-weight="400"> a</tspan><tspan font-weight="400"> começar</tspan><tspan font-weight="400"> por</tspan></text><text x="69" y="981" font-size="19.5" fill="#0B2740"><tspan font-weight="400">Biscoito</tspan><tspan font-weight="400"> Recheado</tspan><tspan font-weight="400"> 140g.</tspan></text></g><g data-conclusao><text x="38" y="1030" font-size="19.5" fill="#0B2740">•</text><text x="54" y="1030" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Oportunidade</tspan><tspan font-weight="700"> de</tspan><tspan font-weight="700"> mix:</tspan><tspan font-weight="400"> Limpeza</tspan><tspan font-weight="400"> e</tspan><tspan font-weight="400"> Higiene:</tspan><tspan font-weight="400"> a</tspan></text><text x="54" y="1057" font-size="19.5" fill="#0B2740"><tspan font-weight="400">carteira</tspan><tspan font-weight="400"> compra</tspan><tspan font-weight="400"> e</tspan><tspan font-weight="400"> o</tspan><tspan font-weight="400"> cliente</tspan><tspan font-weight="400"> não.</tspan></text></g><g data-conclusao><text x="38" y="1096" font-size="19.5" fill="#0B2740">•</text><text x="54" y="1096" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Novidades:</tspan><tspan font-weight="400"> começou</tspan><tspan font-weight="400"> a</tspan><tspan font-weight="400"> comprar</tspan><tspan font-weight="400"> 2</tspan><tspan font-weight="400"> produtos</tspan><tspan font-weight="400"> nos</tspan></text><text x="54" y="1123" font-size="19.5" fill="#0B2740"><tspan font-weight="400">últimos</tspan><tspan font-weight="400"> 3</tspan><tspan font-weight="400"> meses.</tspan></text></g><g data-conclusao><rect x="38" y="1138" width="509" height="70" rx="12" fill="#FCEDEC"/><text x="53" y="1162" font-size="19.5" fill="#0B2740">•</text><text x="69" y="1162" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Financeiro:</tspan><tspan font-weight="400"> R$</tspan><tspan font-weight="400"> 3.240,00</tspan><tspan font-weight="400"> vencidos,</tspan><tspan font-weight="400"> maior</tspan></text><text x="69" y="1189" font-size="19.5" fill="#0B2740"><tspan font-weight="400">atraso</tspan><tspan font-weight="400"> de</tspan><tspan font-weight="400"> 12</tspan><tspan font-weight="400"> dias.</tspan></text></g><g data-conclusao><text x="38" y="1238" font-size="19.5" fill="#0B2740">•</text><text x="54" y="1238" font-size="19.5" fill="#0B2740"><tspan font-weight="700">Nota</tspan><tspan font-weight="700"> na</tspan><tspan font-weight="700"> carteira:</tspan><tspan font-weight="700"> 4,1</tspan><tspan font-weight="700"> (Atenção)</tspan><tspan font-weight="400">,</tspan><tspan font-weight="400"> 38º</tspan><tspan font-weight="400"> de</tspan><tspan font-weight="400"> 112</tspan></text><text x="54" y="1265" font-size="19.5" fill="#0B2740"><tspan font-weight="400">clientes,</tspan><tspan font-weight="400"> classe</tspan><tspan font-weight="400"> A.</tspan><tspan font-weight="400"> Ponto</tspan><tspan font-weight="400"> forte:</tspan><tspan font-weight="400"> produtos</tspan></text><text x="54" y="1292" font-size="19.5" fill="#0B2740"><tspan font-weight="400">diferentes</tspan><tspan font-weight="400"> (melhor</tspan><tspan font-weight="400"> que</tspan><tspan font-weight="400"> 88%</tspan><tspan font-weight="400"> da</tspan><tspan font-weight="400"> carteira).</tspan></text><text x="54" y="1319" font-size="19.5" fill="#0B2740"><tspan font-weight="400">Ponto</tspan><tspan font-weight="400"> fraco:</tspan><tspan font-weight="400"> tendência</tspan><tspan font-weight="400"> (melhor</tspan><tspan font-weight="400"> que</tspan><tspan font-weight="400"> 9%).</tspan></text></g><text x="38" y="1372" font-size="19" font-weight="700" fill="#0B2740">Nota do cliente na carteira</text><text x="38" y="1408" text-anchor="start" font-size="14.5" font-weight="600" fill="#44586B">Fator</text><text x="226" y="1408" text-anchor="start" font-size="14.5" font-weight="600" fill="#44586B">Peso</text><text x="290" y="1408" text-anchor="start" font-size="14.5" font-weight="600" fill="#44586B">Cliente</text><text x="392" y="1408" text-anchor="start" font-size="14.5" font-weight="600" fill="#44586B">Mediana da</text><text x="392" y="1426" text-anchor="start" font-size="14.5" font-weight="600" fill="#44586B">carteira</text><text x="547" y="1408" text-anchor="end" font-size="14.5" font-weight="600" fill="#44586B">Melhor que</text><text x="547" y="1426" text-anchor="end" font-size="14.5" font-weight="600" fill="#44586B">(% da carteira)</text><rect x="38" y="1436" width="509" height="1.5" fill="#DCE5EE"/><text x="38" y="1462" font-size="16" fill="#0B2740">Valor comprado</text><text x="226" y="1462" text-anchor="start" font-size="16" fill="#0B2740">30%</text><text x="290" y="1462" text-anchor="start" font-size="16" fill="#0B2740">R$ 86.412</text><text x="392" y="1462" text-anchor="start" font-size="16" fill="#0B2740">R$ 31.050</text><text x="547" y="1462" text-anchor="end" font-size="16" fill="#0B2740">86%</text><rect x="38" y="1474" width="509" height="1" fill="#EEF2F6"/><text x="38" y="1500" font-size="16" fill="#0B2740">Meses com compra</text><text x="226" y="1500" text-anchor="start" font-size="16" fill="#0B2740">25%</text><text x="290" y="1500" text-anchor="start" font-size="16" fill="#0B2740">5 de 6</text><text x="392" y="1500" text-anchor="start" font-size="16" fill="#0B2740">6 de 6</text><text x="547" y="1500" text-anchor="end" font-size="16" fill="#0B2740">22%</text><rect x="38" y="1512" width="509" height="1" fill="#EEF2F6"/><text x="38" y="1538" font-size="16" fill="#0B2740">Produtos diferentes</text><text x="226" y="1538" text-anchor="start" font-size="16" fill="#0B2740">20%</text><text x="290" y="1538" text-anchor="start" font-size="16" fill="#0B2740">58</text><text x="392" y="1538" text-anchor="start" font-size="16" fill="#0B2740">34</text><text x="547" y="1538" text-anchor="end" font-size="16" fill="#0B2740">88%</text><rect x="38" y="1550" width="509" height="1" fill="#EEF2F6"/><text x="38" y="1576" font-size="16" fill="#0B2740">Tendência (3 últimos</text><text x="38" y="1598" font-size="16" fill="#0B2740">meses ÷ 3 primeiros)</text><text x="226" y="1576" text-anchor="start" font-size="16" fill="#0B2740">15%</text><text x="290" y="1576" text-anchor="start" font-size="16" fill="#0B2740">61%</text><text x="392" y="1576" text-anchor="start" font-size="16" fill="#0B2740">98%</text><text x="547" y="1576" text-anchor="end" font-size="16" fill="#0B2740">9%</text><rect x="38" y="1610" width="509" height="1" fill="#EEF2F6"/><text x="38" y="1636" font-size="16" fill="#0B2740">Ticket médio</text><text x="226" y="1636" text-anchor="start" font-size="16" fill="#0B2740">10%</text><text x="290" y="1636" text-anchor="start" font-size="16" fill="#0B2740">R$ 2.108</text><text x="392" y="1636" text-anchor="start" font-size="16" fill="#0B2740">R$ 1.420</text><text x="547" y="1636" text-anchor="end" font-size="16" fill="#0B2740">71%</text><rect x="38" y="1648" width="509" height="1" fill="#EEF2F6"/><text x="38" y="1688" font-size="21" font-weight="600" fill="#0A7CCB">Ver o relatório completo →</text><text x="38" y="1722" font-size="17" fill="#44586B">Relatório completo no PDF e no Excel. Toque para abrir;</text><text x="38" y="1744" font-size="17" fill="#44586B">segure para compartilhar.</text><g data-botao data-y="1762"><rect y="1762" height="46" rx="12" width="100" fill="#fff" stroke="#C9D6E2" stroke-width="1.5"/><path d="M6 3h9l4 4v14H6V3Z" stroke="#0A7CCB" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text y="1792" font-size="19" fill="#0B2740">PDF</text></g><g data-botao data-y="1762"><rect y="1762" height="46" rx="12" width="100" fill="#fff" stroke="#C9D6E2" stroke-width="1.5"/><path d="M4 4h16v16H4zM4 10h16M10 4v16" stroke="#0E7A4F" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text y="1792" font-size="19" fill="#0B2740">Excel</text></g><g data-botao data-y="1762"><rect y="1762" height="46" rx="12" width="100" fill="#fff" stroke="#C9D6E2" stroke-width="1.5"/><path d="M12 15V3m-5 5 5-5 5 5M5 14v6h14v-6" stroke="#0A7CCB" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text y="1792" font-size="19" fill="#0B2740">Compartilhar</text></g><text x="38" y="1844" font-size="17" fill="#73879A">Consultado em 20/11 às 09:35</text><text x="38" y="1872" font-size="17" fill="#44586B">Entendi: análise do cliente Mercadinho… · Não era isso?</text></g></g></g>
+                <rect x="18" y="1073" width="549" height="67" rx="33.5" fill="#fff" stroke="#C9D6E2" stroke-width="1.5"/>
+                <text data-entrada x="42" y="1114" font-size="20" fill="#73879A">Pergunte mais sobre isso</text>
+                <rect data-cursor x="40" y="1094" width="2" height="26" fill="#0B2740"/>
+                <circle cx="533" cy="1107" r="26" fill="#0A7CCB"/><rect x="528" y="1094" width="10" height="17" rx="5" fill="#fff"/><path d="M523 1106a10 10 0 0 0 20 0M533 1116v5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <rect y="1152" width="585" height="148" fill="#fff"/>
+                <rect x="52" y="1169" width="92" height="46" rx="23" fill="#DCEEFB"/>
+                <path d="M88 1182h19a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H94l-6 5v-20a2 2 0 0 1 2-2z" stroke="#0B2740" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+                <path d="M284 1180h11l6 6v18h-17zM288 1192h9M288 1197h9" stroke="#44586B" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                <path d="M478 1200h18l-2-3v-6a7 7 0 0 0-14 0v6zM484 1203a3 3 0 0 0 6 0" stroke="#44586B" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                <text x="97" y="1238" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0B2740">Conversa</text>
+                <text x="292" y="1238" text-anchor="middle" font-size="17.5" font-weight="500" fill="#44586B">Relatórios</text>
+                <text x="487" y="1238" text-anchor="middle" font-size="17.5" font-weight="500" fill="#44586B">Avisos</text>
+                <rect x="215" y="1280" width="155" height="6" rx="3" fill="#3C3C3C"/>
+              </svg>
+              <svg class="tela-viva tela-clara" data-tela="whatsapp" viewBox="0 0 585 1300" width="585" height="1300" role="img" aria-label="Ilustração de conversa no WhatsApp: o PDF da análise do Mercadinho Bom Preço mandado ao vendedor Carlos com a mensagem: o cliente caiu 32% e está há 19 dias sem comprar, parou de levar o biscoito recheado, passa lá essa semana? Carlos responde que vai lá amanhã cedo" hidden>
+                <rect width="585" height="1300" fill="#EFEAE2"/><rect width="585" height="125" fill="#fff"/><text x="10" y="25" font-size="20" font-weight="500" fill="#111">9:41</text><circle cx="47" cy="80" r="29" fill="#0A7CCB"/><text x="47" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">CA</text><text x="89" y="76" font-size="25" font-weight="500" fill="#111">Carlos (vendedor)</text><text data-status x="89" y="103" font-size="17" fill="#667781">online</text><g data-enviado><rect x="100" y="545" width="467" height="510" rx="16" fill="#D9FDD3"/><rect x="108" y="553" width="451" height="262" rx="10" fill="#fff"/><g transform="translate(130 567)"><rect width="20" height="20" rx="5" fill="#0A7CCB"/><text x="28" y="12" font-size="11" font-weight="700" fill="#0B2740">Meu Assistente</text><text x="28" y="24" font-size="8" fill="#73879A">Distribuidora Modelo</text><text x="385" y="12" text-anchor="end" font-size="8" font-weight="700" fill="#0E7A4F">CLIENTES</text><text x="385" y="24" text-anchor="end" font-size="8" fill="#73879A">20/11/2026, 09:36</text><rect y="38" width="52" height="13" rx="3" fill="#0E7A4F"/><text x="26" y="48" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">CLIENTES</text><text y="72" font-size="15" font-weight="700" fill="#0B2740">Análise do cliente MERCADINHO BOM PREÇO (1234)</text><text y="88" font-size="8" fill="#73879A">Compras de 01/06/2026 a 20/11/2026 · por Ana Souza</text><rect x="0" y="98" width="74" height="40" fill="#F0F6FB"/><rect x="0" y="98" width="74" height="2.5" fill="#B5541C"/><text x="5" y="111" font-size="6" font-weight="700" fill="#44586B">NOTA NA CARTEIRA</text><text x="5" y="127" font-size="10" font-weight="800" fill="#B5541C">4,1 · Atenção</text><rect x="80" y="98" width="74" height="40" fill="#F0F6FB"/><rect x="80" y="98" width="74" height="2.5" fill="#0E7A4F"/><text x="85" y="111" font-size="6" font-weight="700" fill="#44586B">CLASSE ABC</text><text x="85" y="127" font-size="10" font-weight="800" fill="#0B2740">Classe A</text><rect x="160" y="98" width="74" height="40" fill="#F0F6FB"/><rect x="160" y="98" width="74" height="2.5" fill="#0E7A4F"/><text x="165" y="111" font-size="6" font-weight="700" fill="#44586B">TOTAL 6 MESES</text><text x="165" y="127" font-size="10" font-weight="800" fill="#0B2740">R$ 86,4 mil</text><rect x="240" y="98" width="74" height="40" fill="#F0F6FB"/><rect x="240" y="98" width="74" height="2.5" fill="#B3261E"/><text x="245" y="111" font-size="6" font-weight="700" fill="#44586B">ÚLTIMOS 90 DIAS</text><text x="245" y="127" font-size="10" font-weight="800" fill="#B3261E">R$ 32,7 mil</text><rect x="320" y="98" width="74" height="40" fill="#F0F6FB"/><rect x="320" y="98" width="74" height="2.5" fill="#B3261E"/><text x="325" y="111" font-size="6" font-weight="700" fill="#44586B">VENCIDO</text><text x="325" y="127" font-size="10" font-weight="800" fill="#B3261E">R$ 3,2 mil</text><text y="156" font-size="9" font-weight="700" fill="#0B2740">Conclusões</text><text y="170" font-size="7.5" fill="#0B2740">• Comprando menos: 32% a menos nos últimos 90 dias que nos 90 anteriores.</text><text y="182" font-size="7.5" fill="#0B2740">• Atrasado para comprar: costuma comprar a cada 4 dias e está há 19 dias sem comprar.</text><text y="194" font-size="7.5" fill="#0B2740">• Recuperar: parou de comprar 3 produtos (antes R$ 6,8 mil), a começar por Biscoito Recheado 140g.</text><text y="206" font-size="7.5" fill="#0B2740">• Oportunidade de mix: Limpeza e Higiene: a carteira compra e o cliente não.</text><text y="230" font-size="9" font-weight="700" fill="#0B2740">Compras mês a mês</text><rect x="150" y="221.5" width="26" height="22.5" fill="#0A7CCB"/><rect x="190" y="222.7" width="26" height="21.3" fill="#0A7CCB"/><rect x="230" y="219.6" width="26" height="24.4" fill="#0A7CCB"/><rect x="270" y="226.8" width="26" height="17.2" fill="#0A7CCB"/><rect x="310" y="228.6" width="26" height="15.4" fill="#0A7CCB"/><rect x="350" y="234.8" width="26" height="9.2" fill="#6CC0FA"/></g><rect x="108" y="807" width="451" height="78" fill="#F5F6F6"/><rect x="120" y="821" width="38" height="50" rx="4" fill="#E53935"/><text x="139" y="852" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">PDF</text><text x="168" y="843" font-size="18" font-weight="500" fill="#111">analisa-o-cliente-mercadinho-bom-p….pdf</text><text x="168" y="867" font-size="16" fill="#667781">3 páginas · PDF</text><text x="116" y="927" font-size="21" fill="#111">Carlos, o Mercadinho Bom Preço caiu 32%</text><text x="116" y="958" font-size="21" fill="#111">e está há 19 dias sem comprar. Parou</text><text x="116" y="989" font-size="21" fill="#111">de levar o biscoito recheado. Passa lá</text><text x="116" y="1020" font-size="21" fill="#111">essa semana?</text><text x="521" y="1043" text-anchor="end" font-size="15" fill="#667781">09:41</text><path d="M527 1035l5 5 9-10M536 1040l2 2 9-10" stroke="#53BDEB" stroke-width="2" fill="none" stroke-linecap="round"/></g><g data-resposta><rect x="18" y="1071" width="420" height="114" rx="16" fill="#fff"/><text x="34" y="1109" font-size="21" fill="#111">Vou lá amanhã cedo e levo a tabela</text><text x="34" y="1140" font-size="21" fill="#111">nova de biscoito. Valeu!</text><text x="420" y="1173" text-anchor="end" font-size="15" fill="#667781">09:44</text></g><rect x="12" y="1214" width="490" height="58" rx="29" fill="#fff"/><text x="38" y="1251" font-size="20" fill="#8696A0">Mensagem</text><circle cx="543" cy="1243" r="30" fill="#1DAA61"/>
+              </svg>
           </div>
-          <figcaption class="legenda">Telas reais com dados fictícios; a conversa do WhatsApp é uma ilustração com o PDF gerado pelo app.</figcaption>
+          <figcaption class="legenda">Telas redesenhadas como no app, com dados fictícios e as mesmas animações; a conversa do WhatsApp é uma ilustração.</figcaption>
         </figure>
       </div>
     </article>
@@ -532,31 +618,214 @@ document.querySelectorAll('[data-telas]').forEach(function (bloco) {
   });
   janela.addEventListener('click', function (e) { if (e.target === janela) janela.close(); });
 });
-// Meu Assistente: as telas se alternam sozinhas; as etapas ao lado escolhem uma e param a troca. Sem troca com "reduzir movimento".
-document.querySelectorAll('[data-alternar]').forEach(function (fig) {
-  var imagens = Array.prototype.slice.call(fig.querySelectorAll('.quadros img'));
-  var botoes = Array.prototype.slice.call(fig.closest('article').querySelectorAll('.etapas-app button'));
-  var atual = 0, relogio = null;
-  function mostrar(i) {
-    atual = i;
-    imagens.forEach(function (img, j) { img.hidden = j !== i; if (j === i) img.loading = 'eager'; });
-    botoes.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+// Meu Assistente: as telas se alternam sozinhas (abre, pergunta, resposta, WhatsApp); o botão leva à tela escolhida e,
+// quando o exemplo dela termina, segue para a próxima. As telas são desenhadas com as mesmas animações do app
+// (Mascote.kt e Telas.kt do app nativo): o robô flutua, pisca e acende a antena; o gráfico do notebook cresce; as
+// frases e as etapas andam. Só anima com a tela à vista; com "reduzir movimento" no aparelho, fica parado.
+(function () {
+  // FastOutSlowIn do Compose (cubic-bezier .4, 0, .2, 1), o padrão do tween()
+  function suave(x) {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    var t = x;
+    for (var i = 0; i < 8; i++) {
+      var bx = 3 * (1 - t) * (1 - t) * t * .4 + 3 * (1 - t) * t * t * .2 + t * t * t - x;
+      var d = 3 * (1 - t) * (1 - t) * .4 + 6 * (1 - t) * t * (.2 - .4) + 3 * t * t * (1 - .2);
+      if (Math.abs(bx) < 1e-4 || !d) break;
+      t -= bx / d;
+    }
+    return 3 * (1 - t) * t * t + t * t * t;
   }
-  var escolhida = false, visivel = false, mouse = false;
-  function rodar() {
-    // Troca sozinha só enquanto a seção está na tela, sem o mouse em cima e antes de a pessoa escolher uma etapa.
-    var deve = visivel && !mouse && !escolhida && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (deve && !relogio) relogio = setInterval(function () { mostrar((atual + 1) % imagens.length); }, 3500);
-    if (!deve && relogio) { clearInterval(relogio); relogio = null; }
+  function vaiVolta(ms, dur) { var u = ms % (2 * dur); return u < dur ? suave(u / dur) : suave(1 - (u - dur) / dur); }
+  function quadros(ms, dur, pontos) { // keyframes lineares: [[tempo, valor], ...]
+    var u = ms % dur, a = [0, pontos[0][1]];
+    for (var i = 0; i < pontos.length; i++) {
+      var b = pontos[i];
+      if (u <= b[0]) return a[1] + (b[1] - a[1]) * (b[0] === a[0] ? 1 : (u - a[0]) / (b[0] - a[0]));
+      a = b;
+    }
+    return a[1];
   }
-  botoes.forEach(function (b, i) { b.addEventListener('click', function () { escolhida = true; rodar(); mostrar(i); }); });
-  var artigo = fig.closest('article');
-  artigo.addEventListener('mouseenter', function () { mouse = true; rodar(); });
-  artigo.addEventListener('mouseleave', function () { mouse = false; rodar(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; rodar(); }, { threshold: 0.3 }).observe(fig);
-  } else { visivel = true; rodar(); }
-});
+  function luzCor(f) { // branco -> azul céu (#6CC0FA)
+    return 'rgb(' + Math.round(255 + (108 - 255) * f) + ',' + Math.round(255 + (192 - 255) * f) + ',' + Math.round(255 + (250 - 255) * f) + ')';
+  }
+  function todos(raiz, sel) { return Array.prototype.slice.call(raiz.querySelectorAll(sel)); }
+  function robos(svg, ms, piscarDur, piscarQ, olharX, olharY) {
+    var flut = -3 * vaiVolta(ms, 1200), pisc = quadros(ms, piscarDur, piscarQ);
+    todos(svg, '[data-flutuar]').forEach(function (g) { g.setAttribute('transform', 'translate(0 ' + flut.toFixed(2) + ')'); });
+    var h = 17 * pisc;
+    todos(svg, '[data-olho]').forEach(function (o, i) {
+      var base = i % 2 === 0 ? -13 : 4;
+      o.setAttribute('height', h.toFixed(2));
+      o.setAttribute('y', (-4 + (17 - h) / 2 + (olharY || 0)).toFixed(2));
+      if (olharX !== undefined) o.setAttribute('x', (base + olharX).toFixed(2));
+    });
+  }
+
+  var FRASES_ABRIR = ['Abrindo Distribuidora Modelo', 'Conferindo a licença', 'Conferindo o seu acesso', 'Preparando as sugestões para você'];
+  var FRASES_ESPERA = ['Lendo a sua pergunta', 'Buscando os dados', 'Calculando', 'Montando a resposta'];
+  var PISCAR_CENA = [[3000, 1], [3120, .12], [3240, 1]], PISCAR = [[2900, 1], [3000, .12], [3100, 1]];
+
+  function abertura(svg, ms) {
+    var olhar = quadros(ms, 4000, [[2200, 0], [2600, 1], [3400, 1], [3800, 0]]);
+    robos(svg, ms, 3400, PISCAR_CENA, 4 + olhar, -3 * olhar);
+    document.querySelectorAll('[data-luz]').forEach(function (c) { c.setAttribute('fill', luzCor(vaiVolta(ms, 600))); });
+    var barras = vaiVolta(ms, 1400), alturas = [26, 34, 42, 48];
+    todos(svg, '[data-barra]').forEach(function (r, i) {
+      var h = alturas[i] * (.25 + .75 * ((barras + i * .25) % 1));
+      r.setAttribute('height', h.toFixed(2)); r.setAttribute('y', (104 - h).toFixed(2));
+    });
+    var linhas = (ms % 2200) / 2200, larg = [32, 26, 30];
+    todos(svg, '[data-linha]').forEach(function (r, i) {
+      r.setAttribute('width', (larg[i] * Math.min(Math.max(linhas - i * .18, 0), .7) / .7).toFixed(2));
+    });
+    svg.querySelector('[data-cursor]').style.visibility = (ms % 1000) < 500 ? 'visible' : 'hidden';
+    todos(svg, '[data-folha]').forEach(function (g, i) {
+      var x = +g.getAttribute('data-folha'), f = ((ms % 2600) / 2600 + i * .5) % 1;
+      var alfa = f < .15 ? f / .15 : 1 - (f - .15) / .85;
+      g.setAttribute('transform', 'translate(' + (-10 * f).toFixed(2) + ' ' + (-46 * f).toFixed(2) + ') rotate(' + (-12 * f).toFixed(2) + ' ' + (x + 11) + ' 36)');
+      g.firstElementChild.setAttribute('opacity', alfa.toFixed(3));
+    });
+    svg.querySelector('[data-frase]').textContent = FRASES_ABRIR[Math.min(3, Math.floor(ms / 500))];
+    var corre = -.4 + 1.4 * suave((ms % 1400) / 1400);
+    svg.querySelector('[data-corre]').setAttribute('x', (162.5 + 260 * corre).toFixed(2));
+  }
+
+  // Espera da resposta: a pergunta digitada sai da caixa e vira balão; depois o balão do robô com as 4 etapas (rápido, ~4 s).
+  var PERGUNTA = 'analisa o cliente Mercadinho Bom Preço', ESPERA_DUR = 4100;
+  function espera(svg, ms) {
+    var t = ms % ESPERA_DUR;
+    robos(svg, ms, 3200, PISCAR);
+    document.querySelectorAll('[data-luz]').forEach(function (c) { c.setAttribute('fill', luzCor(vaiVolta(ms, 600))); });
+    var entrada = svg.querySelector('[data-entrada]'), cursor = svg.querySelector('[data-cursor]');
+    var digitando = t < 850, letras = Math.min(PERGUNTA.length, Math.floor(t / 20));
+    entrada.textContent = digitando ? PERGUNTA.slice(0, letras) : 'Pergunte mais sobre isso';
+    entrada.setAttribute('fill', digitando ? '#0B2740' : '#73879A');
+    cursor.setAttribute('x', digitando ? (42 + entrada.getComputedTextLength() + 2).toFixed(1) : '40');
+    cursor.style.visibility = (ms % 1000) < 500 ? 'visible' : 'hidden';
+    function aparece(g, ini) {
+      var f = suave(Math.min(Math.max((t - ini) / 250, 0), 1));
+      g.setAttribute('opacity', f.toFixed(3));
+      g.setAttribute('transform', 'translate(0 ' + (14 * (1 - f)).toFixed(2) + ')');
+    }
+    aparece(svg.querySelector('[data-pergunta]'), 850);
+    aparece(svg.querySelector('[data-carregando]'), 1100);
+    var passo = Math.max(0, Math.min(3, Math.floor((t - 1300) / 650)));
+    var frase = svg.querySelector('[data-etapa-frase]');
+    frase.textContent = FRASES_ESPERA[passo];
+    var p = Math.floor(3 * suave((ms % 1200) / 1200)) % 3, larguraFrase = frase.getComputedTextLength();
+    todos(svg, '[data-ponto]').forEach(function (c, k) {
+      c.setAttribute('cx', (112 + larguraFrase + 12 + 4.5 + 13 * k).toFixed(1));
+      c.setAttribute('opacity', k === p ? 1 : .25);
+    });
+    todos(svg, '[data-passo]').forEach(function (r, k) { r.setAttribute('fill', k < passo ? '#0E7A4F' : k === passo ? '#0A7CCB' : '#DCE5EE'); });
+    var num = svg.querySelector('[data-etapa-num]');
+    num.textContent = 'etapa ' + (passo + 1) + ' de 4';
+    // O balão acompanha o texto mais largo (frase + pontos, ou etapas + "etapa x de 4")
+    var dir = 112 + Math.max(larguraFrase + 12 + 35, 134 + num.getComputedTextLength()) + 20;
+    svg.querySelector('[data-balao]').setAttribute('d', 'M118 233H' + (dir - 26).toFixed(1) + 'A26 26 0 0 1 ' + dir.toFixed(1) + ' 259V312A26 26 0 0 1 ' + (dir - 26).toFixed(1) + ' 338H98A6 6 0 0 1 92 332V259A26 26 0 0 1 118 233Z');
+  }
+
+  // Resposta (análise do cliente): o cartão sobe e os números contam; a tela desce até as Conclusões, que aparecem uma a
+  // uma; depois desce até a tabela da nota e os botões PDF, Excel e Compartilhar. O celular fica do mesmo tamanho.
+  var RESPOSTA_DUR = 9800;
+  function numeroBr(v, casas) { return v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+  function entre(ms, ini, dur) { return suave(Math.min(Math.max((ms - ini) / dur, 0), 1)); }
+  function resposta(svg, ms) {
+    robos(svg, ms, 3200, PISCAR);
+    document.querySelectorAll('[data-luz]').forEach(function (c) { c.setAttribute('fill', luzCor(vaiVolta(ms, 600))); });
+    svg.querySelector('[data-cursor]').style.visibility = (ms % 1000) < 500 ? 'visible' : 'hidden';
+    var c = entre(ms, 0, 350), cartao = svg.querySelector('[data-cartao]');
+    cartao.setAttribute('opacity', c.toFixed(3));
+    cartao.setAttribute('transform', 'translate(0 ' + (24 * (1 - c)).toFixed(2) + ')');
+    var conta = entre(ms, 250, 1000);
+    todos(svg, '[data-conta]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-formato').replace('{}', numeroBr(+el.getAttribute('data-conta') * conta, +el.getAttribute('data-casas')));
+    });
+    var max = +svg.getAttribute('data-rolagem-max'), meio = Math.min(max, +svg.getAttribute('data-conclusoes') - +(svg.getAttribute('data-folga') || 150));
+    var rolagem = meio * entre(ms, 1700, 1100) + (max - meio) * entre(ms, 5900, 1100);
+    svg.querySelector('[data-rolar]').setAttribute('transform', 'translate(0 ' + (-rolagem).toFixed(1) + ')');
+    todos(svg, '[data-conclusao]').forEach(function (g, k) {
+      g.setAttribute('opacity', entre(ms, 1900 + 260 * k, 300).toFixed(3));
+    });
+    todos(svg, '[data-botao]').forEach(function (g, k) {
+      var f = entre(ms, 7000 + 150 * k, 300);
+      var r = g.firstElementChild, cx = +r.getAttribute('x') + +r.getAttribute('width') / 2, cy = +g.getAttribute('data-y') + 23;
+      g.setAttribute('opacity', f.toFixed(3));
+      g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(' + (.8 + .2 * f).toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    });
+  }
+  function ajustarBotoes(svg) { // largura de cada botão pelo texto, lado a lado com 9 px entre eles
+    var x = 38;
+    todos(svg, '[data-botao]').forEach(function (g) {
+      var r = g.querySelector('rect'), icone = g.querySelector('path'), txt = g.querySelector('text'), y = +g.getAttribute('data-y');
+      var w = 44 + txt.getComputedTextLength() + 16;
+      r.setAttribute('x', x); r.setAttribute('width', w.toFixed(1));
+      icone.setAttribute('transform', 'translate(' + (x + 12) + ' ' + (y + 11) + ') scale(.96)');
+      txt.setAttribute('x', x + 44);
+      x += w + 9;
+    });
+  }
+
+  // WhatsApp (ilustração): o PDF da análise chega ao vendedor, ele aparece "digitando…" e responde.
+  function whatsapp(svg, ms) {
+    var a = entre(ms, 200, 350), env = svg.querySelector('[data-enviado]');
+    env.setAttribute('opacity', a.toFixed(3));
+    env.setAttribute('transform', 'translate(0 ' + (20 * (1 - a)).toFixed(2) + ')');
+    svg.querySelector('[data-status]').textContent = ms > 1500 && ms < 2900 ? 'digitando…' : 'online';
+    var r = entre(ms, 2900, 300), resp = svg.querySelector('[data-resposta]');
+    resp.setAttribute('opacity', r.toFixed(3));
+    resp.setAttribute('transform', 'translate(0 ' + (14 * (1 - r)).toFixed(2) + ')');
+  }
+
+  function ajustarPergunta(svg) { // balão do usuário do tamanho do texto, encostado à direita
+    var txt = svg.querySelector('[data-texto-usuario]'), y = +txt.getAttribute('y') - 38;
+    var esq = 547 - txt.getComputedTextLength() - 19, e = (esq + 26).toFixed(1);
+    svg.querySelector('[data-balao-usuario]').setAttribute('d', 'M' + e + ' ' + y + 'H541A26 26 0 0 1 567 ' + (y + 26) + 'V' + (y + 55) + 'A6 6 0 0 1 561 ' + (y + 61) + 'H' + e + 'A26 26 0 0 1 ' + esq.toFixed(1) + ' ' + (y + 35) + 'V' + (y + 26) + 'A26 26 0 0 1 ' + e + ' ' + y + 'Z');
+  }
+
+  document.querySelectorAll('[data-alternar]').forEach(function (fig) {
+    var quadrosEl = Array.prototype.slice.call(fig.querySelector('.quadros').children);
+    var botoes = Array.prototype.slice.call(fig.closest('article').querySelectorAll('.etapas-app button'));
+    var legenda = fig.querySelector('figcaption');
+    var textos = ((legenda && legenda.getAttribute('data-legendas')) || '').split('|');
+    var DURACAO = [2200, ESPERA_DUR, RESPOSTA_DUR, 5500];
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var atual = 0, automatico = !calmo, visivel = false, relogio = null, quadro = null, inicio = 0;
+    var desenho = { abertura: abertura, espera: espera, resposta: resposta, whatsapp: whatsapp };
+    todos(fig, '[data-texto-usuario]').forEach(function (t) { ajustarPergunta(t.ownerSVGElement); });
+    todos(fig, '[data-tela="resposta"]').forEach(ajustarBotoes);
+
+    function animar(agora) {
+      var el = quadrosEl[atual], f = desenho[el.getAttribute('data-tela')];
+      if (f) f(el, agora - inicio);
+      quadro = visivel && f && !calmo ? requestAnimationFrame(animar) : null;
+    }
+    function agendar() {
+      clearTimeout(relogio); relogio = null;
+      if (automatico && visivel) relogio = setTimeout(function () { mostrar((atual + 1) % quadrosEl.length); }, DURACAO[atual]);
+    }
+    function mostrar(i) {
+      atual = i;
+      quadrosEl.forEach(function (el, j) {
+        if (j === i) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+        if (j === i && el.tagName === 'IMG') el.loading = 'eager';
+      });
+      botoes.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+      if (textos[i]) legenda.textContent = textos[i];
+      inicio = performance.now();
+      if (!calmo && !quadro && visivel) quadro = requestAnimationFrame(animar);
+      agendar();
+    }
+    botoes.forEach(function (b, i) { b.addEventListener('click', function () { mostrar(i); }); });
+    if (calmo) return;
+    // Só anima e troca de tela enquanto o celular está à vista; ao voltar, recomeça a tela atual do início.
+    new IntersectionObserver(function (entradas) {
+      var antes = visivel; visivel = entradas[0].isIntersecting;
+      if (visivel && !antes) mostrar(atual);
+      if (!visivel) { clearTimeout(relogio); relogio = null; if (quadro) cancelAnimationFrame(quadro); quadro = null; }
+    }, { threshold: .25 }).observe(fig.querySelector('.quadros'));
+  });
+})();
 // Celular: o botão Menu abre a lista das seções; tocar numa seção, fora da lista ou Esc fecha.
 (function () {
   var botao = document.querySelector('.menu-botao'), nav = document.getElementById('secoes');
