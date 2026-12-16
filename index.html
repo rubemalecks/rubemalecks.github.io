@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rubem Álecks | RBTech Soluções</title>
-<meta name="description" content="Portfólio de Rubem Álecks, fundador da RBTech Soluções: RBConnect, Meu Assistente, Send To, RBCount e programas para empresas que usam o ERP WinThor, com especialidade em campanhas e políticas de desconto.">
+<meta name="description" content="Portfólio de Rubem Álecks, fundador da RBTech Soluções: RBConnect, Meu Assistente, Send To, RBCount, Escala Fácil e programas para empresas que usam o ERP WinThor, com especialidade em campanhas e políticas de desconto.">
 <meta name="theme-color" content="#0A7CCB">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Rubem Álecks | Fundador da RBTech Soluções">
-<meta property="og:description" content="Sistemas e processos para quem usa WinThor: RBConnect, Meu Assistente, Send To, RBCount e programas sob medida.">
+<meta property="og:description" content="Sistemas e processos para quem usa WinThor: RBConnect, Meu Assistente, Send To, RBCount, Escala Fácil e programas sob medida.">
 <meta property="og:url" content="https://rubemalecks.github.io/">
 <meta property="og:image" content="https://rubemalecks.github.io/assets/og-rubem.png">
 <meta property="og:image:width" content="1200">
@@ -106,6 +106,7 @@ section.bloco { padding: 80px 0; }
 
 .com-icone { display: flex; align-items: center; gap: 12px; }
 .com-icone img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+#escala-facil .com-icone img { box-shadow: 0 0 0 1px var(--linha); }
 /* RBConnect: uma tela por vez, com o índice ao lado */
 .produto.produto-telas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .rotina-destaque { border-top: 0; padding: 8px 0 44px; }
@@ -272,7 +273,7 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
   <div class="limite">
     <div class="intro">
       <h2 id="titulo-solucoes">As soluções da RBTech</h2>
-      <p>Prontas para implantar, ligadas ao banco do WinThor e com o acesso de cada pessoa definido pela empresa. As imagens usam dados fictícios.</p>
+      <p>Prontas para implantar, ligadas ao banco do WinThor e com o acesso de cada pessoa definido pela empresa. O Escala Fácil funciona também em quem não usa o WinThor. As imagens usam dados fictícios.</p>
     </div>
 
     <article class="produto produto-telas">
@@ -453,6 +454,37 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
       <figure class="painel-tv"><img src="assets/rbcount-painel-cargas.webp?v=0812" srcset="assets/rbcount-painel-cargas-820.webp?v=0812 820w, assets/rbcount-painel-cargas.webp?v=0812 1640w" sizes="(max-width: 900px) calc(100vw - 40px), 900px" alt="Painel de cargas na TV, filial 1, atualizado sozinho: pedido 50318 em conferência com Ana Paula, 5 de 7 produtos conferidos; pedido 50321 em separação com Carlos, 3 de 5 produtos separados; pedido 50319 aguardando separação há 12 minutos; pedido 50322 com mapa não emitido; pedido 50316 conferido às 08:52" width="1640" height="820" loading="lazy"><figcaption class="legenda">Painel de cargas na TV do galpão: em que etapa está cada pedido, em tempo real. Dados fictícios.</figcaption></figure>
     </article>
 
+    <article class="produto produto-telas" id="escala-facil">
+      <div class="telas-texto">
+        <div>
+          <span class="tipo">Escala de trabalho, com ou sem WinThor</span>
+          <h3 class="com-icone"><img src="assets/escala-facil-icone.png" alt="" width="52" height="52">Escala Fácil</h3>
+          <p>A escala da equipe montada arrastando o turno para o dia. Antes de gravar, o sistema confere descanso, folgas e horas de cada pessoa, explica o que não pode e sugere quem pode entrar no lugar.</p>
+          <a class="botao botao-azul" href="https://rbtech.app.br/#escala-facil">Ver no site da RBTech</a>
+        </div>
+        <ul>
+          <li>Por turma inteira ou por pessoa, na semana ou no mês.</li>
+          <li>Feriados por estado, cidade e filial, férias e afastamentos já na escala.</li>
+          <li>Escala impressa para o mural, por dia ou uma folha para cada funcionário.</li>
+          <li>O gestor cuida dos setores dele, e cada mudança fica no histórico.</li>
+          <li>O RH da empresa confere e ativa as regras trabalhistas. Não é registro de ponto nem folha de pagamento.</li>
+        </ul>
+      </div>
+      <div class="telas" data-telas>
+        <ul class="telas-lista" aria-label="Telas do Escala Fácil">
+          <li><a href="assets/escala-semana.webp" data-alt="Escala Fácil, semana: turmas e funcionários nas linhas, os sete dias nas colunas, as horas escaladas e os turnos para arrastar no alto" data-l="1640" data-a="988" aria-current="true"><strong>Monta a semana</strong><span>Arraste o turno para o dia da pessoa ou da turma inteira.</span></a></li>
+          <li><a href="assets/escala-bloqueio.webp" data-alt="Escala Fácil, turno bloqueado: encerrou às 22:00 e retorna às 06:00, descanso de 8h, mínimo 11h, faltam 3h; sugestão de iniciar a partir das 09:00; base CLT art. 66" data-l="1640" data-a="1025"><strong>Avisa o que não pode</strong><span>A conta, a regra, a lei e o horário que serve, antes de gravar.</span></a></li>
+          <li><a href="assets/escala-substitutos.webp" data-alt="Escala Fácil, substitutos disponíveis: três funcionários, com as horas da semana antes e depois, e o motivo de os outros ficarem fora da lista" data-l="1640" data-a="1025"><strong>Sugere substitutos</strong><span>Quem pode assumir, com as horas da semana antes e depois.</span></a></li>
+          <li><a href="assets/escala-mes.webp" data-alt="Escala Fácil, mês por turma: em cada dia, o horário e quantos funcionários de cada turma; ao lado, os nomes de quem trabalha no dia escolhido" data-l="1640" data-a="1025"><strong>Mostra o mês</strong><span>Todas as turmas no calendário e os nomes de cada dia.</span></a></li>
+        </ul>
+        <figure class="telas-quadro">
+          <a class="telas-ampliar" href="assets/escala-semana.webp" aria-label="Ampliar a tela"><img src="assets/escala-semana.webp" alt="Escala Fácil, semana: turmas e funcionários nas linhas, os sete dias nas colunas, as horas escaladas e os turnos para arrastar no alto" width="1640" height="988" loading="lazy"></a>
+          <figcaption class="legenda">Clique na imagem para ampliar. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+      <dialog class="ampliada" aria-label="Tela ampliada"><form method="dialog"><button class="botao botao-azul">Fechar</button></form><img alt=""></dialog>
+    </article>
+
   </div>
 </section>
 
@@ -557,7 +589,8 @@ footer .limite { display: flex; justify-content: space-between; gap: 16px; flex-
       <li><strong>RBConnect</strong><span>gestão comercial no navegador</span></li>
       <li><strong>Meu Assistente</strong><span>assistente da empresa no celular, com envio pelo WhatsApp</span></li>
       <li><strong>Send To</strong><span>relatórios e avisos por e-mail para cada vendedor</span></li>
-      <li><strong>RBCount</strong><span>inventário pelo celular</span></li>
+      <li><strong>RBCount</strong><span>inventário, recebimento e expedição pelo celular</span></li>
+      <li><strong>Escala Fácil</strong><span>escala de trabalho conferida antes de gravar</span></li>
       <li><strong>Programas para o WinThor</strong><span>sob medida para cada processo</span></li>
     </ul>
   </div>
